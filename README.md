@@ -101,9 +101,33 @@ Models were trained using **Scikit-learn** and saved as reusable `.pkl` files.
 ## 🚀 Future Improvements
 
 - Deploy dashboards to Power BI Service
-- Build a Streamlit web application
+- Build a Streamlit web application *(Implemented in `app.py`)*
 - Improve prediction accuracy using advanced algorithms
 - Connect to live retail databases
+
+---
+
+## 🌐 Deploying on Render
+
+This repository includes a Streamlit web app (`app.py`), production dependencies (`requirements.txt`), and a Render Blueprint (`render.yaml`).
+
+### Run Locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+### Deploy to Render
+
+1. Push your changes to GitHub.
+2. Go to [Render Dashboard](https://dashboard.render.com/) -> **New +** -> **Blueprint** (or **Web Service**).
+3. Connect `hemanth018-cell/retail-sales-analytics`.
+4. If using **Blueprint**, Render reads `render.yaml` automatically. If creating a **Web Service** manually, use:
+   - **Runtime**: Python 3
+   - **Build Command**: `pip install --upgrade pip && pip install -r requirements.txt`
+   - **Start Command**: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+   - **Health Check Path**: `/_stcore/health`
 
 ---
 
